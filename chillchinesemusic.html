@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Chill Chinese Music</title>
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --pink-bg: #fff3ef;
+      --pink-text: #f5988f;
+      --pink-soft: #ffc3b8;
+      --white: #ffffff;
+      --dark-text: #5a5a5a;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Quicksand', sans-serif;
+      background: var(--pink-bg);
+      color: var(--dark-text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    .logo {
+      font-family: 'Lobster', cursive;
+      font-size: 60px;
+      color: var(--pink-text);
+      margin-bottom: 5px;
+      text-shadow: 0 4px 10px rgba(255,140,150,0.35);
+    }
+
+    h1 {
+      font-family: 'Lobster', cursive;
+      font-size: 40px;
+      margin-bottom: 10px;
+      color: var(--pink-text);
+      text-align: center;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--dark-text);
+      opacity: 0.8;
+      margin-bottom: 30px;
+    }
+
+    .playlist-card {
+      max-width: 800px;
+      width: 100%;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 6px 18px rgba(255,150,170,0.25);
+    }
+
+    /* Đảm bảo thanh cuộn chỉ xuất hiện nếu danh sách quá dài */
+    .playlist-scroll {
+      max-height: 70vh; /* Giới hạn chiều cao để playlist có thể cuộn */
+      overflow-y: auto;
+      padding-right: 15px;
+    }
+
+    /* Thiết lập scrollbar màu pastel */
+    .playlist-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .playlist-scroll::-webkit-scrollbar-thumb {
+      background: var(--pink-soft);
+      border-radius: 10px;
+    }
+
+    .playlist-scroll::-webkit-scrollbar-track {
+      background: var(--pink-bg);
+      border-radius: 10px;
+    }
+
+    .song-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      padding: 15px;
+      border-bottom: 1px solid #f0f0f0;
+      transition: background-color 0.2s ease;
+    }
+
+    .song-item:last-child {
+      border-bottom: none; /* Bỏ border ở bài cuối cùng */
+    }
+
+    .song-item:hover {
+      background-color: var(--pink-bg);
+      border-radius: 10px;
+    }
+
+    .song-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--pink-text);
+      margin-bottom: 10px;
+      word-break: break-word; /* Đảm bảo tên dài không bị tràn */
+    }
+
+    audio {
+      width: 100%;
+      height: 40px;
+      outline: none;
+      /* Điều chỉnh màu control audio cho hợp với theme */
+      filter: sepia(20%) saturate(70%) hue-rotate(330deg) brightness(95%) contrast(90%);
+      margin-bottom: 10px; /* Thêm khoảng cách với nút download */
+    }
+
+    /* CSS cho nút Tải xuống */
+    .download-link {
+      display: inline-block;
+      padding: 6px 15px;
+      background: var(--pink-soft);
+      color: var(--white);
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+
+    .download-link:hover {
+      background: #ffb0a3;
+    }
+
+    .back-btn {
+      background: #ffc3b8;
+      color: white;
+      padding: 10px 30px;
+      margin-top: 30px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 18px;
+      text-decoration: none;
+      display: inline-block;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(255,115,135,0.35);
+      background: #ffb0a3;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="logo">MousaCoqueta</div>
+    <h1>🌸 Chill Chinese Music</h1>
+    <p class="subtitle">Thưởng thức những bản nhạc Hoa Ngữ nhẹ nhàng và lãng mạn.</p>
+  </div>
+
+  <div class="playlist-card">
+    <div class="playlist-scroll">
+      <div class="song-item">
+        <div class="song-title">🎶 Bố Sẽ Luôn Ở Đây / 我会守在这里 (Lấy Danh Nghĩa Người Nhà OST)</div>
+        <audio controls src="http://googleusercontent.com/file_content/0"></audio>
+        <a class="download-link" href="http://googleusercontent.com/file_content/0" download="Bố Sẽ Luôn Ở Đây - 我会守在这里.mp3">Tải xuống (Download)</a>
+      </div>
+
+      <div class="song-item">
+        <div class="song-title">🎶 Dân Ca Đông Bắc / 东北民谣</div>
+        <audio controls src="http://googleusercontent.com/file_content/1"></audio>
+        <a class="download-link" href="http://googleusercontent.com/file_content/1" download="Dân Ca Đông Bắc - 东北民谣.mp3">Tải xuống (Download)</a>
+      </div>
+
+      <div class="song-item">
+        <div class="song-title">🎶 Gặp Người Đúng Lúc</div>
+        <audio controls src="http://googleusercontent.com/file_content/2"></audio>
+        <a class="download-link" href="http://googleusercontent.com/file_content/2" download="Gặp Người Đúng Lúc.mp3">Tải xuống (Download)</a>
+      </div>
+
+      <div class="song-item">
+        <div class="song-title">🎶 Kiến Tín Như Ngộ / 见信如晤</div>
+        <audio controls src="http://googleusercontent.com/file_content/3"></audio>
+        <a class="download-link" href="http://googleusercontent.com/file_content/3" download="Kiến Tín Như Ngộ - 见信如晤.mp3">Tải xuống (Download)</a>
+      </div>
+
+      <div class="song-item">
+        <div class="song-title">🎶 Một Đoạn Đường Núi / 一程山路</div>
+        <audio controls src="http://googleusercontent.com/file_content/4"></audio>
+        <a class="download-link" href="http://googleusercontent.com/file_content/4" download="Một Đoạn Đường Núi - 一程山路.mp3">Tải xuống (Download)</a>
+      </div>
+
+      <div class="song-item">
+        <div class="song-title">🎶 Mục Mã Thành Thị / 牧马城市</div>
+        <audio controls src="http://googleusercontent.com/file_content/5"></audio>
+        <a class="download-link" href="http://googleusercontent.com/file_content/5" download="Mục Mã Thành Thị - 牧马城市.mp3">Tải xuống (Download)</a>
+      </div>
+
+      <div class="song-item">
+        <div class="song-title">🎶 Mượn / 借</div>
+        <audio controls src="http://googleusercontent.com/file_content/6"></audio>
+        <a class="download-link" href="http://googleusercontent.com/file_content/6" download="Mượn - 借.mp3">Tải xuống (Download)</a>
+      </div>
+
+      <div class="song-item">
+        <div class="song-title">🎶 Muốn Gặp Em, Muốn Gặp Em, Muốn Gặp Em / 想見你想見你想見 (Live)</div>
+        <audio controls src="http://googleusercontent.com/file_content/7"></audio>
+        <a class="download-link" href="http://googleusercontent.com/file_content/7" download="Muốn Gặp Em - 想見你想見你想見.mp3">Tải xuống (Download)</a>
+      </div>
+
+      <div class="song-item">
+        <div class="song-title">🎶 Mỹ Nhân Họa Quyển / 美人畫卷</div>
+        <audio controls src="http://googleusercontent.com/file_content/8"></audio>
+        <a class="download-link" href="http://googleusercontent.com/file_content/8" download="Mỹ Nhân Họa Quyển - 美人畫卷.mp3">Tải xuống (Download)</a>
+      </div>
+
+      <div class="song-item">
+        <div class="song-title">🎶 Người Theo Đuổi Ánh Sáng / 追光者</div>
+        <audio controls src="http://googleusercontent.com/file_content/9"></audio>
+        <a class="download-link" href="http://googleusercontent.com/file_content/9" download="Người Theo Đuổi Ánh Sáng - 追光者.mp3">Tải xuống (Download)</a>
+      </div>
+      
+      <div class="song-item">
+        <div class="song-title">🎶 Người Vô Danh (Hùng Sư Thiếu Niên OST)</div>
+        <audio controls src="http://googleusercontent.com/file_content/10"></audio>
+        <a class="download-link" href="http://googleusercontent.com/file_content/10" download="Người Vô Danh (Hùng Sư Thiếu Niên OST).mp3">Tải xuống (Download)</a>
+      </div>
+      
+      <div class="song-item" style="border-bottom: none;">
+        <div class="song-title">🎶 昨夜风今宵月 (Gió Đêm Qua, Trăng Đêm Nay)</div>
+        <audio controls src="http://googleusercontent.com/file_content/11"></audio>
+        <a class="download-link" href="http://googleusercontent.com/file_content/11" download="昨夜风今宵月.mp3">Tải xuống (Download)</a>
+      </div>
+      
+    </div>
+  </div>
+
+  <a class="back-btn" href="#">← Quay lại Menu Tâm Trạng</a>
+</body>
+</html>
